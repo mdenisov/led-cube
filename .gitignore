@@ -1,0 +1,8 @@
+*.lck
+.history/
+*-backups/
+fp-info-cache
+out/tmp/
+tools/bin/
+.DS_Store
+__pycache__/

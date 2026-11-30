@@ -1,0 +1,322 @@
+{
+ "origin": [
+  129.873,
+  89.873
+ ],
+ "parts": {
+  "J12": {
+   "fp": "HDR-2.54_THROUGH_HOLE",
+   "pads": {
+    "1": "VCC"
+   },
+   "pos": [
+    135.08,
+    120.48
+   ],
+   "rot": 0.0,
+   "side": "F",
+   "value": "HDR-M-2.54_1x1"
+  },
+  "J13": {
+   "fp": "HDR-2.54_THROUGH_HOLE",
+   "pads": {
+    "1": "DIN"
+   },
+   "pos": [
+    160.48,
+    105.24
+   ],
+   "rot": 0.0,
+   "side": "F",
+   "value": "HDR-M-2.54_1x1"
+  },
+  "J14": {
+   "fp": "HDR-2.54_THROUGH_HOLE",
+   "pads": {
+    "1": "GND"
+   },
+   "pos": [
+    135.08,
+    90.0
+   ],
+   "rot": 0.0,
+   "side": "F",
+   "value": "HDR-M-2.54_1x1"
+  },
+  "J15": {
+   "fp": "HDR-2.54_THROUGH_HOLE",
+   "pads": {
+    "1": "VCC"
+   },
+   "pos": [
+    155.4,
+    90.0
+   ],
+   "rot": 0.0,
+   "side": "F",
+   "value": "HDR-M-2.54_1x1"
+  },
+  "J16": {
+   "fp": "HDR-2.54_THROUGH_HOLE",
+   "pads": {
+    "1": "DOUT"
+   },
+   "pos": [
+    145.24,
+    120.48
+   ],
+   "rot": 0.0,
+   "side": "F",
+   "value": "HDR-M-2.54_1x1"
+  },
+  "J17": {
+   "fp": "HDR-2.54_THROUGH_HOLE",
+   "pads": {
+    "1": "GND"
+   },
+   "pos": [
+    130.0,
+    115.4
+   ],
+   "rot": 0.0,
+   "side": "F",
+   "value": "HDR-M-2.54_1x1"
+  },
+  "J18": {
+   "fp": "HDR-2.54_THROUGH_HOLE",
+   "pads": {
+    "1": "VCC"
+   },
+   "pos": [
+    160.48,
+    95.08
+   ],
+   "rot": 0.0,
+   "side": "F",
+   "value": "HDR-M-2.54_1x1"
+  },
+  "J19": {
+   "fp": "HDR-2.54_THROUGH_HOLE",
+   "pads": {
+    "1": "DIN"
+   },
+   "pos": [
+    145.24,
+    90.0
+   ],
+   "rot": 0.0,
+   "side": "F",
+   "value": "HDR-M-2.54_1x1"
+  },
+  "J20": {
+   "fp": "HDR-2.54_THROUGH_HOLE",
+   "pads": {
+    "1": "GND"
+   },
+   "pos": [
+    155.4,
+    120.48
+   ],
+   "rot": 0.0,
+   "side": "F",
+   "value": "HDR-M-2.54_1x1"
+  },
+  "J21": {
+   "fp": "HDR-2.54_THROUGH_HOLE",
+   "pads": {
+    "1": "VCC"
+   },
+   "pos": [
+    130.0,
+    95.08
+   ],
+   "rot": 0.0,
+   "side": "F",
+   "value": "HDR-M-2.54_1x1"
+  },
+  "J22": {
+   "fp": "HDR-2.54_THROUGH_HOLE",
+   "pads": {
+    "1": "J22_1"
+   },
+   "pos": [
+    130.0,
+    105.24
+   ],
+   "rot": 0.0,
+   "side": "F",
+   "value": "HDR-M-2.54_1x1"
+  },
+  "J23": {
+   "fp": "HDR-2.54_THROUGH_HOLE",
+   "pads": {
+    "1": "GND"
+   },
+   "pos": [
+    160.48,
+    115.4
+   ],
+   "rot": 0.0,
+   "side": "F",
+   "value": "HDR-M-2.54_1x1"
+  },
+  "U10": {
+   "fp": "PAD-JUMPER-2-NO_NO_SILK",
+   "pads": {
+    "1": "J22_1",
+    "2": "DOUT"
+   },
+   "pos": [
+    132.032,
+    105.24
+   ],
+   "rot": 0.0,
+   "side": "B",
+   "value": "JUMPER-PAD-2-NO"
+  },
+  "WS10": {
+   "fp": "LED-SMD_4P-L2.0-W2.0-TL_WS2812B-2020",
+   "pads": {
+    "1": "WS11_3",
+    "2": "GND",
+    "3": "DIN",
+    "4": "VCC"
+   },
+   "pos": [
+    155.4,
+    95.08
+   ],
+   "rot": 0.0,
+   "side": "B",
+   "value": "WS2812B-2020"
+  },
+  "WS11": {
+   "fp": "LED-SMD_4P-L2.0-W2.0-TL_WS2812B-2020",
+   "pads": {
+    "1": "WS12_3",
+    "2": "GND",
+    "3": "WS11_3",
+    "4": "VCC"
+   },
+   "pos": [
+    145.24,
+    95.08
+   ],
+   "rot": 0.0,
+   "side": "B",
+   "value": "WS2812B-2020"
+  },
+  "WS12": {
+   "fp": "LED-SMD_4P-L2.0-W2.0-TL_WS2812B-2020",
+   "pads": {
+    "1": "WS13_3",
+    "2": "GND",
+    "3": "WS12_3",
+    "4": "VCC"
+   },
+   "pos": [
+    135.08,
+    95.08
+   ],
+   "rot": 0.0,
+   "side": "B",
+   "value": "WS2812B-2020"
+  },
+  "WS13": {
+   "fp": "LED-SMD_4P-L2.0-W2.0-TL_WS2812B-2020",
+   "pads": {
+    "1": "WS14_3",
+    "2": "GND",
+    "3": "WS13_3",
+    "4": "VCC"
+   },
+   "pos": [
+    155.4,
+    105.24
+   ],
+   "rot": 0.0,
+   "side": "B",
+   "value": "WS2812B-2020"
+  },
+  "WS14": {
+   "fp": "LED-SMD_4P-L2.0-W2.0-TL_WS2812B-2020",
+   "pads": {
+    "1": "WS14_1",
+    "2": "GND",
+    "3": "WS14_3",
+    "4": "VCC"
+   },
+   "pos": [
+    145.24,
+    105.24
+   ],
+   "rot": 0.0,
+   "side": "B",
+   "value": "WS2812B-2020"
+  },
+  "WS15": {
+   "fp": "LED-SMD_4P-L2.0-W2.0-TL_WS2812B-2020",
+   "pads": {
+    "1": "WS15_1",
+    "2": "GND",
+    "3": "WS14_1",
+    "4": "VCC"
+   },
+   "pos": [
+    135.08,
+    105.24
+   ],
+   "rot": 0.0,
+   "side": "B",
+   "value": "WS2812B-2020"
+  },
+  "WS16": {
+   "fp": "LED-SMD_4P-L2.0-W2.0-TL_WS2812B-2020",
+   "pads": {
+    "1": "WS16_1",
+    "2": "GND",
+    "3": "WS15_1",
+    "4": "VCC"
+   },
+   "pos": [
+    155.4,
+    115.4
+   ],
+   "rot": 0.0,
+   "side": "B",
+   "value": "WS2812B-2020"
+  },
+  "WS17": {
+   "fp": "LED-SMD_4P-L2.0-W2.0-TL_WS2812B-2020",
+   "pads": {
+    "1": "WS18_3",
+    "2": "GND",
+    "3": "WS16_1",
+    "4": "VCC"
+   },
+   "pos": [
+    145.24,
+    115.4
+   ],
+   "rot": 0.0,
+   "side": "B",
+   "value": "WS2812B-2020"
+  },
+  "WS18": {
+   "fp": "LED-SMD_4P-L2.0-W2.0-TL_WS2812B-2020",
+   "pads": {
+    "1": "DOUT",
+    "2": "GND",
+    "3": "WS18_3",
+    "4": "VCC"
+   },
+   "pos": [
+    135.08,
+    115.4
+   ],
+   "rot": 0.0,
+   "side": "B",
+   "value": "WS2812B-2020"
+  }
+ }
+}
