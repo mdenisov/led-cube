@@ -91,16 +91,26 @@ def add_outline(board):
         board.Add(seg)
 
 
-def add_gnd_zone(board, layer, net):
+# Заливки по платам: на вспомогательной плате F.Cu почти пуст, поэтому там плоскость VCC,
+# питающая светодиоды через переходные отверстия, а на B.Cu — GND.
+ZONES = {
+    "main": [(pcbnew.F_Cu, "GND"), (pcbnew.B_Cu, "GND")],
+    "sec": [(pcbnew.F_Cu, "VCC"), (pcbnew.B_Cu, "GND")],
+}
+
+
+def add_zone(board, layer, net):
     z = pcbnew.ZONE(board)
     z.SetLayer(layer)
     z.SetNet(net)
     z.SetIsRuleArea(False)
     z.SetLocalClearance(mm(0.2))
     z.SetMinThickness(mm(0.2))
-    z.SetThermalReliefGap(mm(0.25))
-    z.SetThermalReliefSpokeWidth(mm(0.3))
-    z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+    z.SetThermalReliefGap(mm(0.2))
+    z.SetThermalReliefSpokeWidth(mm(0.25))
+    # сплошное подключение: на плате 30×30 мм заливка рвётся дорожками на островки,
+    # и спицы терморазгрузки попадают в них; тепловой массы для пайки немного
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
     poly = z.Outline()
     poly.NewOutline()
@@ -130,7 +140,7 @@ def write_project(board_name, pcb_path):
     pro["meta"]["filename"] = pro_path.name
     ds = pro["board"]["design_settings"]
     ds["rules"] = RULES
-    ds["track_widths"] = [0.0, 0.2, 0.3, 0.5]
+    ds["track_widths"] = [0.0, 0.2, 0.3, 0.4, 0.5]
     ds["via_dimensions"] = [{"diameter": 0.0, "drill": 0.0}, {"diameter": 0.6, "drill": 0.3}]
     ds["rule_severities"] = {"lib_footprint_mismatch": "ignore", "lib_footprint_issues": "ignore"}
     base = {"bus_width": 12, "diff_pair_gap": 0.25, "diff_pair_via_gap": 0.25, "diff_pair_width": 0.2,
@@ -140,7 +150,7 @@ def write_project(board_name, pcb_path):
     pro["net_settings"] = {
         "classes": [
             dict(base, name="Default", clearance=0.15, track_width=0.2),
-            dict(base, name="Power", clearance=0.2, track_width=0.5, priority=0),
+            dict(base, name="Power", clearance=0.15, track_width=0.4, priority=0),
         ],
         "meta": {"version": 4},
         "net_colors": None,
@@ -215,11 +225,12 @@ def main(board_name):
             fp.SetLocked(True)
 
     add_outline(board)
-    gnd = net("GND")
-    add_gnd_zone(board, pcbnew.F_Cu, gnd)
-    add_gnd_zone(board, pcbnew.B_Cu, gnd)
+    for layer, zone_net in ZONES[board_name]:
+        add_zone(board, layer, net(zone_net))
     board.BuildConnectivity()
     pcbnew.SaveBoard(str(pcb_path), board)
+    # SaveBoard перезаписывает .kicad_pro настройками по умолчанию — пишем проект после него
+    write_project(board_name, pcb_path)
     print(f"сохранено: {pcb_path} ({len(cfg['parts'])} деталей, {len(nets)} цепей)")
 
 

@@ -23,6 +23,7 @@
         0.0,
         0.2,
         0.3,
+        0.4,
         0.5
       ],
       "via_dimensions": [
@@ -85,8 +86,8 @@
         "via_drill": 0.3,
         "priority": 0,
         "name": "Power",
-        "clearance": 0.2,
-        "track_width": 0.5
+        "clearance": 0.15,
+        "track_width": 0.4
       }
     ],
     "meta": {
@@ -149,5 +150,17 @@
     "page_layout_descr_file": ""
   },
   "sheets": [],
-  "text_variables": {}
+  "text_variables": {},
+  "schematic": {
+    "bus_aliases": {},
+    "legacy_lib_dir": "",
+    "legacy_lib_list": [],
+    "top_level_sheets": [
+      {
+        "filename": "cube_sec.kicad_sch",
+        "name": "cube_sec",
+        "uuid": "00000000-0000-0000-0000-000000000000"
+      }
+    ]
+  }
 }
