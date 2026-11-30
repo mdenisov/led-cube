@@ -29,6 +29,15 @@ def uid():
     return Q(str(uuid.uuid4()))
 
 
+def symbol_uuid(board, ref):
+    """Детерминированный UUID символа: по нему плата связывается со схемой."""
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, f"cube/{board}/{ref}"))
+
+
+def root_uuid(board):
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, f"cube/{board}"))
+
+
 def snap(v):
     return round(round(v / GRID) * GRID, 4)
 
@@ -95,7 +104,7 @@ class Sheet:
     def __init__(self, board):
         self.board = board
         self.cfg = design.BOARDS[board]
-        self.root_uuid = str(uuid.uuid4())
+        self.root_uuid = root_uuid(board)
         self.items = []
         self.lib_symbols = {}
         self.pwr_n = 0
@@ -123,9 +132,10 @@ class Sheet:
     def add_symbol(self, lib_id, ref, value, x, y, angle=0, fp="", extra=None, in_bom=True,
                    ref_at=None, val_at=None, hide_ref=False, hide_val=False):
         sd = self.symdef(lib_id)
+        sym_uid = uid() if ref.startswith("#") else Q(symbol_uuid(self.board, ref))
         s = ["symbol", ["lib_id", Q(lib_id)], ["at", x, y, angle], ["unit", 1], ["body_style", 1],
              ["exclude_from_sim", "no"], ["in_bom", "yes" if in_bom else "no"], ["on_board", "yes"],
-             ["in_pos_files", "yes" if in_bom else "no"], ["dnp", "no"], ["uuid", uid()]]
+             ["in_pos_files", "yes" if in_bom else "no"], ["dnp", "no"], ["uuid", sym_uid]]
         ra = ref_at or (x, y - 5)
         va = val_at or (x, y + 5)
         s.append(self.prop("Reference", ref, ra[0], ra[1], hide=hide_ref))
