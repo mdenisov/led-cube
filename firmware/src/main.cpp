@@ -7,6 +7,7 @@
 #include "board.h"
 #include "debug.h"
 #include "motion.h"
+#include "osccal.h"
 #include "power.h"
 #include "settings.h"
 
@@ -21,6 +22,7 @@ static void lightUp()
 
 void setup()
 {
+    osccal::runIfRequested();
     settings::begin();
     DBG_BEGIN();
     power::begin();
