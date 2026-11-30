@@ -78,8 +78,9 @@ MAIN = [
     res("R8", "1k", "STAT", "CHG_K", "charge", L_1K),
     cap("C7", "4.7u", "VBAT", "GND", "charge", L_4U7),
     part("JP3", "Jumper:SolderJumper_2_Open", "BAT", JP_FP, {"1": "BAT", "2": "VBAT"}, "battery", in_bom=False),
-    part("J13", "Connector_Generic:Conn_01x02", "BAT", "Connector_PinSocket_2.54mm:PinSocket_1x02_P2.54mm_Vertical",
-         {"1": "BAT", "2": "GND"}, "battery", "C49661"),
+    # провода аккумулятора припаиваются прямо на SMD-площадки
+    part("J13", "Connector_Generic:Conn_01x02", "BAT", "Cube:SolderWirePad_1x02_SMD_1.5x3mm_P3mm",
+         {"1": "BAT", "2": "GND"}, "battery", in_bom=False),
     # F1: исток на VCC, сток на VBAT — встроенный диод ведёт VBAT -> VCC.
     part("Q1", "Transistor_FET:Q_PMOS_GSD", "IRLML2244", SOT23,
          {"1": "VIN", "2": "VCC", "3": "VBAT"}, "battery", "C558172"),

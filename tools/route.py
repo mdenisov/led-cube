@@ -183,6 +183,16 @@ def drop_micro_segments(pcb, limit=pcbnew.FromMM(0.005)):
     print(f"удалено микросегментов: {n}")
 
 
+def widen_thin_tracks(pcb, minimum=pcbnew.FromMM(0.15)):
+    """Расширяет до минимума дорожки, которые Freerouting сузил у площадок."""
+    n = 0
+    for t in pcb.GetTracks():
+        if t.GetClass() == "PCB_TRACK" and t.GetWidth() < minimum:
+            t.SetWidth(minimum)
+            n += 1
+    print(f"расширено узких дорожек: {n}")
+
+
 EDGE_KEEPOUT = 0.45  # мм: правило JLCPCB медь-край 0.3 мм плюс запас на округление Freerouting
 
 
@@ -263,6 +273,7 @@ def main(board, passes):
     if not pcbnew.ImportSpecctraSES(pcb, str(ses)):
         raise SystemExit("не удалось импортировать SES")
     drop_micro_segments(pcb)
+    widen_thin_tracks(pcb)
     snap_edge_entries(pcb)
     trim_stubs(pcb)
     drop_dangling(pcb)
