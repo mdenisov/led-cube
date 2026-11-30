@@ -1,0 +1,42 @@
+Partlist
+
+Exported from pikocube_adxl345_pow.sch at 06.03.20 11:27
+
+EAGLE Version 9.3.0 Copyright (c) 1988-2019 Autodesk, Inc.
+
+Assembly variant: 
+
+Part     Value                 Device                  Package                 Library          Sheet
+
+BOT      LED_DICE_CON          LED_DICE_CON            LED_DICE_CON            moekoe           1
+C1       1µ                    C-EU_WO_KEEPOUT         C0603                   moekoe           1
+C2       1µ                    C-EU_WO_KEEPOUT         C0603                   moekoe           1
+C3       10µ                   C-EU_WO_KEEPOUT         C0603                   moekoe           1
+C4       0.1µ                  C-EU_WO_KEEPOUT         C0603                   moekoe           1
+D1       MBR0530               DIODESOD-123            SOD-123                 adafruit         1
+JO                             JUMPER-SMT_2_NO_NO-SILK SMT-JUMPER_2_NO_NO-SILK SparkFun-Jumpers 1
+LED                            LEDCHIPLED_0805         CHIPLED_0805            adafruit         1
+LEFT     LED_DICE_CON          LED_DICE_CON            LED_DICE_CON            moekoe           1
+LIPO     JST_1.25_BATTERY_2POL JST_1.25_BATTERY_2POL   JST_1.25MM_2POL         moekoe           1
+MCP      MCP73831/OT           MCP73831/OT             SOT23-5L                adafruit         1
+POW                            JUMPER-SMT_2_NO_NO-SILK SMT-JUMPER_2_NO_NO-SILK SparkFun-Jumpers 1
+Q1       IRLML2244             IRLML2244               SOT23                   moekoe           1
+R1       1k                    R-EU_WO_KEEPOUT         R0603                   moekoe           1
+R2       10k                   R-EU_WO_KEEPOUT         R0603                   moekoe           1
+RIGHT    LED_DICE_CON          LED_DICE_CON            LED_DICE_CON            moekoe           1
+RP       5k                    R-EU_WO_KEEPOUT         R0603                   moekoe           1
+UP       LED_DICE_CON          LED_DICE_CON            LED_DICE_CON            moekoe           1
+V_CH+                          WIREPAD2,54/0,8         2,54/0,8                wirepad          1
+V_CH++                         WIREPADSMD1,27-254      SMD1,27-2,54            wirepad          1
+V_CH-                          WIREPAD2,54/0,8         2,54/0,8                wirepad          1
+V_CH--                         WIREPADSMD1,27-254      SMD1,27-2,54            wirepad          1
+V_IN                           WIREPADSMD1,27-254      SMD1,27-2,54            wirepad          1
+WS1      WS2812_2020           WS2812_2020             WS2812_2020             moekoe           1
+WS2      WS2812_2020           WS2812_2020             WS2812_2020             moekoe           1
+WS3      WS2812_2020           WS2812_2020             WS2812_2020             moekoe           1
+WS4      WS2812_2020           WS2812_2020             WS2812_2020             moekoe           1
+WS5      WS2812_2020           WS2812_2020             WS2812_2020             moekoe           1
+WS6      WS2812_2020           WS2812_2020             WS2812_2020             moekoe           1
+WS7      WS2812_2020           WS2812_2020             WS2812_2020             moekoe           1
+WS8      WS2812_2020           WS2812_2020             WS2812_2020             moekoe           1
+WS9      WS2812_2020           WS2812_2020             WS2812_2020             moekoe           1

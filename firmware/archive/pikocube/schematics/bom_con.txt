@@ -1,0 +1,52 @@
+Partlist
+
+Exported from pikocube_adxl345_con.sch at 06.03.20 11:29
+
+EAGLE Version 9.3.0 Copyright (c) 1988-2019 Autodesk, Inc.
+
+Assembly variant: 
+
+Part     Value               Device                  Package                 Library          Sheet
+
+ADXL345  ADXL345             ADXL345                 ADXL345                 moekoe           1
+BOT      LED_DICE_CON        LED_DICE_CON            LED_DICE_CON            moekoe           1
+BUT      SMD_BUTTON_90°_4PIN SMD_BUTTON_90°_4PIN     SMD_BUTTON_90°_4PIN     moekoe           1
+C1       1µ                  C-EU_WO_KEEPOUT         C0603                   moekoe           1
+C2       1µ                  C-EU_WO_KEEPOUT         C0603                   moekoe           1
+C3       10µ                 C-EU_WO_KEEPOUT         C0603                   moekoe           1
+C4       0.1µ                C-EU_WO_KEEPOUT         C0603                   moekoe           1
+D1                           DIODESOD-123            SOD-123                 adafruit         1
+D2                           DIODESOD-123            SOD-123                 adafruit         1
+ESP01F   ESP8285-01F         ESP8285-01F             ESP8285-01F             moekoe           1
+GND                          WIREPADSMD1,27-254      SMD1,27-2,54            wirepad          1
+ISP      ISP_PADS_ROW        ISP_PADS_ROW            ISP_PADS_ROW            moekoe           1
+JI                           JUMPER-SMT_2_NO_NO-SILK SMT-JUMPER_2_NO_NO-SILK SparkFun-Jumpers 1
+JO                           JUMPER-SMT_2_NO_NO-SILK SMT-JUMPER_2_NO_NO-SILK SparkFun-Jumpers 1
+LED                          LEDCHIPLED_0805         CHIPLED_0805            adafruit         1
+LEFT     LED_DICE_CON        LED_DICE_CON            LED_DICE_CON            moekoe           1
+Q1       IRLML2244           IRLML2244               SOT23                   moekoe           1
+Q2       IRLML2502           IRLML2502               SOT23                   moekoe           1
+Q3       MCP1703CB           MCP1703CB               SOT23                   linear           1
+R/1      100k                R-EU_WO_KEEPOUT         R0603                   moekoe           1
+R/2      190k                R-EU_WO_KEEPOUT         R0603                   moekoe           1
+R1       1M                  R-EU_WO_KEEPOUT         R0603                   moekoe           1
+R2       1k                  R-EU_WO_KEEPOUT         R0603                   moekoe           1
+R3       47k                 R-EU_WO_KEEPOUT         R0603                   moekoe           1
+R4       100k                R-EU_WO_KEEPOUT         R0603                   moekoe           1
+R5       10k                 R-EU_WO_KEEPOUT         R0603                   moekoe           1
+R6       600                 R-EU_WO_KEEPOUT         R0603                   moekoe           1
+R7       1k                  R-EU_WO_KEEPOUT         R0603                   moekoe           1
+RP1      5k                  R-EU_WO_KEEPOUT         R0603                   moekoe           1
+RP2      5k                  R-EU_WO_KEEPOUT         R0603                   moekoe           1
+U$1                          LED_DICE_CON_WO_MID     LED_DICE_CON_WO_MID     moekoe           1
+U$3                          LED_DICE_CON_WO_MID     LED_DICE_CON_WO_MID     moekoe           1
+V_IN                         WIREPADSMD1,27-254      SMD1,27-2,54            wirepad          1
+WS1      WS2812_2020         WS2812_2020             WS2812_2020             moekoe           1
+WS2      WS2812_2020         WS2812_2020             WS2812_2020             moekoe           1
+WS3      WS2812_2020         WS2812_2020             WS2812_2020             moekoe           1
+WS4      WS2812_2020         WS2812_2020             WS2812_2020             moekoe           1
+WS5      WS2812_2020         WS2812_2020             WS2812_2020             moekoe           1
+WS6      WS2812_2020         WS2812_2020             WS2812_2020             moekoe           1
+WS7      WS2812_2020         WS2812_2020             WS2812_2020             moekoe           1
+WS8      WS2812_2020         WS2812_2020             WS2812_2020             moekoe           1
+WS9      WS2812_2020         WS2812_2020             WS2812_2020             moekoe           1
