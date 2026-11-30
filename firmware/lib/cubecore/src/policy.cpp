@@ -71,6 +71,11 @@ PowerState PowerPolicy::state() const
 uint8_t PowerPolicy::brightnessScale(uint32_t now) const
 {
     uint32_t dt = now - _t0;
+    // дальше самого длинного перехода время не нужно; ограничение защищает dt·255 от переполнения.
+    if (dt > kFadeOutMs)
+    {
+        dt = kFadeOutMs;
+    }
     switch (_state)
     {
     case PowerState::Active:

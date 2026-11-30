@@ -30,6 +30,10 @@ void test_fade_in()
         TEST_ASSERT_UINT8_WITHIN(10, 128, p.brightnessScale(t + 500));
         TEST_ASSERT_EQUAL_UINT8(255, p.brightnessScale(t + 1000));
         TEST_ASSERT_EQUAL_UINT8(255, p.brightnessScale(t + 60000));
+        // dt·255 не должно переполняться при долгой работе без сна.
+        // 16843010 · 255 = 2^32 + 254 — без защиты яркость падает в 0 через ~4,7 ч.
+        TEST_ASSERT_EQUAL_UINT8(255, p.brightnessScale(t + 16843010UL));
+        TEST_ASSERT_EQUAL_UINT8(255, p.brightnessScale(t + 0xFFFFFF00UL));
     }
 }
 
