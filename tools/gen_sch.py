@@ -19,8 +19,12 @@ SYMDIR = Path("/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols")
 POWER_SYMBOLS = {"GND": "power:GND", "+3V3": "power:+3V3", "VCC": "power:VCC"}
 GRID = 2.54
 STUB = 2.54
-PAPER_W, PAPER_H = 594.0, 420.0  # A2
-MARGIN_X, MARGIN_TOP, MARGIN_BOTTOM = 15.0, 15.0, 10.0
+PAPERS = [("A4", 297.0, 210.0), ("A3", 420.0, 297.0), ("A2", 594.0, 420.0)]
+MARGIN = 15.0          # отступ блоков от края листа (рамка чертежа ~10 мм)
+TITLE_BLOCK_H = 35.0   # штамп внизу листа
+FRAME_PAD = 3.81       # отступ содержимого от рамки блока
+FRAME_TITLE = 10.16    # высота полосы заголовка блока
+FRAME_GAP = 5.08       # зазор между рамками
 
 _lib_cache = {}
 
@@ -96,6 +100,11 @@ OUT_DIR = {0: (-1, 0), 90: (0, 1), 180: (1, 0), 270: (0, -1)}  # в экранн
 DIR_ANGLE = {(1, 0): 0, (0, -1): 90, (-1, 0): 180, (0, 1): 270}  # экранное направление -> угол KiCad
 
 
+def title_width(s):
+    """Ширина жирного заголовка блока высотой 2.5 мм."""
+    return 2.2 * len(s)
+
+
 def text_len(s):
     return 1.0 * len(s) + 2.0
 
@@ -130,7 +139,7 @@ class Sheet:
                               ["path", Q("/" + self.root_uuid), ["reference", Q(ref)], ["unit", 1]]]]
 
     def add_symbol(self, lib_id, ref, value, x, y, angle=0, fp="", extra=None, in_bom=True,
-                   ref_at=None, val_at=None, hide_ref=False, hide_val=False):
+                   ref_at=None, val_at=None, hide_ref=False, hide_val=False, justify=None):
         sd = self.symdef(lib_id)
         sym_uid = uid() if ref.startswith("#") else Q(symbol_uuid(self.board, ref))
         s = ["symbol", ["lib_id", Q(lib_id)], ["at", x, y, angle], ["unit", 1], ["body_style", 1],
@@ -138,8 +147,8 @@ class Sheet:
              ["in_pos_files", "yes" if in_bom else "no"], ["dnp", "no"], ["uuid", sym_uid]]
         ra = ref_at or (x, y - 5)
         va = val_at or (x, y + 5)
-        s.append(self.prop("Reference", ref, ra[0], ra[1], hide=hide_ref))
-        s.append(self.prop("Value", value, va[0], va[1], hide=hide_val))
+        s.append(self.prop("Reference", ref, ra[0], ra[1], hide=hide_ref, justify=justify))
+        s.append(self.prop("Value", value, va[0], va[1], hide=hide_val, justify=justify))
         s.append(self.prop("Footprint", fp, x, y, hide=True))
         ds = find_all(sd, "property")
         ds = next((p[2] for p in ds if p[1] == "Datasheet"), "")
@@ -191,30 +200,60 @@ class Sheet:
 
     # --- раскладка ---
 
+    def orient(self, p):
+        """Угол символа: двухвыводную пассивку разворачиваем так, чтобы питание было сверху, GND снизу."""
+        if p.get("lib") not in ("Device:R_Small", "Device:C_Small"):
+            return 0
+        top, bottom = p["pins"].get("1"), p["pins"].get("2")
+        if top == "GND" or (bottom in POWER_SYMBOLS and bottom != "GND"):
+            return 180
+        return 0
+
+    def pin_screen(self, p, rot):
+        """Выводы детали в экранных координатах относительно точки привязки с учётом поворота."""
+        out = {}
+        for num, (px, py, ang, ptype, hidden) in pins_of(self.symdef(p["lib"])).items():
+            sx, sy = px, -py
+            if rot == 180:
+                sx, sy, ang = -sx, -sy, (ang + 180) % 360
+            out[num] = (sx, sy, ang, ptype, hidden)
+        return out
+
     def footprint_box(self, p):
         """Габарит детали вместе с проводами и метками относительно точки привязки."""
-        pins = pins_of(self.symdef(p["lib"]))
+        if "flag" in p:
+            return -3.0, -8.0, 3.0, 9.0
         xs, ys = [0.0], [0.0]
-        for num, (px, py, ang, _t, _h) in pins.items():
-            sx, sy = px, -py
+        for num, (sx, sy, ang, _t, _h) in self.pin_screen(p, self.orient(p)).items():
             d = OUT_DIR[ang]
             net = p["pins"].get(num)
-            ext = STUB + (6.0 if net in POWER_SYMBOLS else text_len(net) if net else 1.0)
+            ext = STUB + (5.0 if net in POWER_SYMBOLS else text_len(net) if net else 1.0)
             xs += [sx, sx + d[0] * ext]
             ys += [sy, sy + d[1] * ext]
-        return min(xs) - 2, min(ys) - 7, max(xs) + 2, max(ys) + 7
+        if p["lib"] in ("Device:R_Small", "Device:C_Small"):
+            # обозначение и номинал печатаются справа от корпуса
+            xs.append(1.5 + 1.1 * max(len(p["ref"]), len(p["value"])))
+        return min(xs) - 2, min(ys) - 5, max(xs) + 2, max(ys) + 5
 
     def place_part(self, p, x, y):
-        sd = self.symdef(p["lib"])
-        pins = pins_of(sd)
+        if "flag" in p:
+            self.flag(p["flag"], x, y - 2.54)
+            return
+        rot = self.orient(p)
         extra = {"LCSC": p["lcsc"]} if p.get("lcsc") else {}
         x0, y0, x1, y1 = self.footprint_box(p)
-        self.add_symbol(p["lib"], p["ref"], p["value"], x, y, 0, fp=p["fp"], extra=extra,
-                        in_bom=p.get("in_bom", True),
-                        ref_at=(x, y + y0 + 3), val_at=(x, y + y1 - 3))
+        two_pin = p["lib"] in ("Device:R_Small", "Device:C_Small")
+        if two_pin:
+            # обозначение и номинал справа от корпуса, как на эталоне
+            ref_at, val_at = (x + 1.5, y - 0.8), (x + 1.5, y + 1.6)
+        else:
+            ref_at, val_at = (x, y + y0 + 2.5), (x, y + y1 - 2.5)
+        self.add_symbol(p["lib"], p["ref"], p["value"], x, y, rot, fp=p["fp"], extra=extra,
+                        in_bom=p.get("in_bom", True), ref_at=ref_at, val_at=val_at,
+                        justify="left" if two_pin else None)
         seen = {}
-        for num, (px, py, ang, ptype, hidden) in sorted(pins.items()):
-            sx, sy = round(x + px, 4), round(y - py, 4)
+        for num, (px, py, ang, ptype, hidden) in sorted(self.pin_screen(p, rot).items()):
+            sx, sy = round(x + px, 4), round(y + py, 4)
             net = p["pins"].get(num)
             key = (sx, sy)
             if key in seen:
@@ -234,51 +273,67 @@ class Sheet:
             else:
                 self.label(net, ex, ey, d)
 
-    def pack_group(self, group, width):
-        """Раскладка деталей группы полками; возвращает [(деталь, dx, dy)], ширину и высоту блока."""
+    def pack_group(self, items, width):
+        """Раскладка деталей блока полками; возвращает [(деталь, dx, dy)], ширину и высоту."""
         placed, x, y, row_h, used_w = [], 0.0, 0.0, 0.0, 0.0
-        for p in group:
+        for p in items:
             x0, y0, x1, y1 = self.footprint_box(p)
             w, h = x1 - x0, y1 - y0
             if x > 0 and x + w > width:
                 x, y, row_h = 0.0, y + row_h + 2, 0.0
             placed.append((p, x - x0, y - y0))
             x += w + 2
-            used_w = max(used_w, x)
+            used_w = max(used_w, x - 2)
             row_h = max(row_h, h)
         return placed, used_w, y + row_h
 
+    def frame(self, x1, y1, x2, y2, title):
+        self.items.append(["rectangle", ["start", x1, y1], ["end", x2, y2],
+                           ["stroke", ["width", 0.254], ["type", "dash"], ["color", 132, 132, 132, 1]],
+                           ["fill", ["type", "none"]], ["uuid", uid()]])
+        self.items.append(["text", Q(title), ["exclude_from_sim", "no"], ["at", x1 + FRAME_PAD, y1 + FRAME_PAD, 0],
+                           ["effects", ["font", ["size", 2.5, 2.5], ["thickness", 0.5], ["bold", "yes"],
+                                        ["color", 100, 100, 100, 1]],
+                            ["justify", "left", "top"]], ["uuid", uid()]])
+
     def layout(self):
         parts = self.cfg["parts"]
-        groups = {g[0]: g for g in self.cfg["groups"]}
-        missing = [p["ref"] for p in parts if p["group"] not in groups]
+        keys = {g[0] for row in self.cfg["groups"] for g in row}
+        missing = [p["ref"] for p in parts if p["group"] not in keys]
         if missing:
-            raise ValueError(f"детали без группы: {missing}")
-        x, y, row_h = MARGIN_X, MARGIN_TOP, 0.0
-        for gkey, gtitle, gwidth in self.cfg["groups"]:
-            group = [p for p in parts if p["group"] == gkey]
-            placed, w, h = self.pack_group(group, gwidth)
-            h += 5
-            if x > MARGIN_X and x + w > PAPER_W - MARGIN_X:
-                x, y, row_h = MARGIN_X, y + row_h + 6, 0.0
-            self.text(gtitle, snap(x), snap(y))
-            for p, dx, dy in placed:
-                self.place_part(p, snap(x + dx), snap(y + 5 + dy))
-            x += w + 8
-            row_h = max(row_h, h)
-        y += row_h + 6
-        x = MARGIN_X
-        for net in self.cfg["flags"]:
-            self.flag(net, snap(x), snap(y + 6))
-            x += 20
-        print(f"низ схемы: {y + 15:.1f} мм из {PAPER_H - MARGIN_BOTTOM:.0f}")
-        if y + 15 > PAPER_H - MARGIN_BOTTOM:
-            raise ValueError("схема не помещается на лист")
+            raise ValueError(f"детали без блока: {missing}")
+        flags = self.cfg["flags"]
+        rows = []
+        for row in self.cfg["groups"]:
+            blocks = []
+            for gkey, gtitle, gwidth in row:
+                items = [p for p in parts if p["group"] == gkey]
+                items += [{"flag": n} for n, g in flags.items() if g == gkey]
+                placed, w, h = self.pack_group(items, gwidth)
+                w = max(w + 2 * FRAME_PAD, title_width(gtitle) + 2 * FRAME_PAD)
+                blocks.append((gtitle, placed, w, h + FRAME_TITLE + FRAME_PAD))
+            rows.append(blocks)
+        width = max(sum(b[2] for b in r) + FRAME_GAP * (len(r) - 1) for r in rows)
+        height = sum(max(b[3] for b in r) for r in rows) + FRAME_GAP * (len(rows) - 1)
+        self.paper = next((n, w, h) for n, w, h in PAPERS
+                          if width <= w - 2 * MARGIN and height <= h - 2 * MARGIN - TITLE_BLOCK_H)
+        y = MARGIN
+        for r in rows:
+            row_h = max(b[3] for b in r)
+            x = MARGIN
+            for title, placed, w, h in r:
+                x1, y1, x2, y2 = snap(x), snap(y), snap(x + w), snap(y + row_h)
+                self.frame(x1, y1, x2, y2, title)
+                for p, dx, dy in placed:
+                    self.place_part(p, snap(x + FRAME_PAD + dx), snap(y + FRAME_TITLE + dy))
+                x = x2 + FRAME_GAP
+            y += row_h + FRAME_GAP
+        print(f"лист {self.paper[0]}: блоки {width:.0f}×{height:.0f} мм")
 
     def render(self):
         self.layout()
         sch = ["kicad_sch", ["version", 20260306], ["generator", Q("cube_gen_sch")],
-               ["generator_version", Q("10.0")], ["uuid", Q(self.root_uuid)], ["paper", Q("A2")],
+               ["generator_version", Q("10.0")], ["uuid", Q(self.root_uuid)], ["paper", Q(self.paper[0])],
                ["title_block", ["title", Q(self.cfg["title"])], ["date", Q("2026-11-30")],
                 ["rev", Q(self.cfg["rev"])], ["company", Q("Garage Production")]],
                ["lib_symbols"] + list(self.lib_symbols.values())]
