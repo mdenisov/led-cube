@@ -231,6 +231,9 @@ def main(board_name):
     pcbnew.SaveBoard(str(pcb_path), board)
     # SaveBoard перезаписывает .kicad_pro настройками по умолчанию — пишем проект после него
     write_project(board_name, pcb_path)
+    # проект собран из шаблона старой схемы (version 1); GUI KiCad 10 при миграции такого файла
+    # теряет классы цепей и правила, поэтому пересохраняем его через pcbnew в родном формате
+    pcbnew.SaveBoard(str(pcb_path), pcbnew.LoadBoard(str(pcb_path)))
     print(f"сохранено: {pcb_path} ({len(cfg['parts'])} деталей, {len(nets)} цепей)")
 
 
