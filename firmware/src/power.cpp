@@ -2,8 +2,14 @@
 
 #include <Arduino.h>
 #include <adc_math.h>
+#include <avr/power.h>
+#include <avr/sleep.h>
 
 #include "board.h"
+#include "motion.h"
+
+// прерывание нужно только чтобы разбудить МК.
+EMPTY_INTERRUPT(PCINT2_vect)
 
 namespace power
 {
@@ -67,12 +73,51 @@ uint16_t readVbatMv()
 
 bool sleepUntilMotion()
 {
-    // реализуется в задаче 6.
-    return false;
+    motion::configureSleep();
+    ledsOff();
+
+    uint8_t adcsra = ADCSRA;
+    ADCSRA = 0;
+    power_adc_disable();
+
+    // пробуждение — pin change на PD2 (PCINT18): работает в power-down при любом фронте.
+    PCIFR = _BV(PCIF2);
+    PCMSK2 |= _BV(PCINT18);
+    PCICR |= _BV(PCIE2);
+
+    cli();
+    // если датчик уже поднял INT1, фронта не будет — засыпать нельзя.
+    bool slept = !motion::intLineHigh();
+    if (slept)
+    {
+        set_sleep_mode(SLEEP_MODE_PWR_DOWN);
+        sleep_enable();
+        sleep_bod_disable();
+        sei();
+        sleep_cpu();
+        sleep_disable();
+    }
+    sei();
+
+    PCICR &= (uint8_t)~_BV(PCIE2);
+    PCMSK2 &= (uint8_t)~_BV(PCINT18);
+
+    power_adc_enable();
+    ADCSRA = adcsra;
+    motion::configureActive();
+    return slept;
 }
 
 void sleepForever()
 {
+    ledsOff();
+    ADCSRA = 0;
+    power_all_disable();
+    cli();
+    set_sleep_mode(SLEEP_MODE_PWR_DOWN);
+    sleep_enable();
+    sleep_bod_disable();
+    sleep_cpu();
 }
 
 } // namespace power
